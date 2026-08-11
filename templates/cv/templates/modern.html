@@ -1,0 +1,128 @@
+<div class="cv-modern" style="font-family:'Space Grotesk', sans-serif; color:#1e293b; line-height:1.5; font-size:9.5pt; display: grid; grid-template-columns: 260px 1fr; gap: 2rem;">
+    <!-- Left Sidebar -->
+    <aside style="background-color:#f8fafc; border-right: 1px solid #e2e8f0; padding: 1.5rem; display:flex; flex-direction:column; gap:2rem; min-height: 100%;">
+        <!-- Profile Image Placeholder/Image -->
+        {% if profile.profile_image %}
+        <div style="border:1px solid #e2e8f0; padding: 0.5rem; background-color:#ffffff; border-radius: 4px;">
+            <img src="{{ profile.profile_image.url }}" alt="{{ profile.name }}" style="width:100%; height:auto; display:block; border-radius:2px;">
+        </div>
+        {% endif %}
+
+        <!-- Contact details -->
+        <div>
+            <h3 style="font-size: 10pt; font-weight:700; text-transform:uppercase; margin-bottom: 0.8rem; border-bottom:1px solid #cbd5e1; padding-bottom:0.3rem; letter-spacing:0.5px;">Contact</h3>
+            <div style="display:flex; flex-direction:column; gap:0.5rem; font-size:8.5pt; color:#475569; word-break:break-all;">
+                <span><i class="fas fa-map-marker-alt"></i> {{ profile.location }}</span>
+                <span><i class="fas fa-envelope"></i> {{ cv.contact_email }}</span>
+                <span><i class="fas fa-phone"></i> {{ cv.contact_phone }}</span>
+                {% if cv.contact_telegram %}<span><i class="fab fa-telegram"></i> {{ cv.contact_telegram }}</span>{% endif %}
+                {% if cv.contact_github %}<span><i class="fab fa-github"></i> github.com</span>{% endif %}
+            </div>
+        </div>
+
+        <!-- Languages -->
+        {% if cv.languages %}
+        <div>
+            <h3 style="font-size: 10pt; font-weight:700; text-transform:uppercase; margin-bottom: 0.8rem; border-bottom:1px solid #cbd5e1; padding-bottom:0.3rem; letter-spacing:0.5px;">Languages</h3>
+            <p style="font-size:8.5pt; color:#475569;">{{ cv.languages }}</p>
+        </div>
+        {% endif %}
+
+        <!-- Skills sidebar -->
+        {% if skills_by_category %}
+        <div>
+            <h3 style="font-size: 10pt; font-weight:700; text-transform:uppercase; margin-bottom: 0.8rem; border-bottom:1px solid #cbd5e1; padding-bottom:0.3rem; letter-spacing:0.5px;">Skills</h3>
+            {% for category, skills in skills_by_category.items %}
+            <div style="margin-bottom: 1rem;">
+                <h4 style="font-size: 8.5pt; font-weight: 700; color:#334155; margin-bottom: 0.3rem; font-family:'Space Mono', monospace;">{{ category.name }}</h4>
+                <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                    {% for skill in skills %}
+                    <span style="background-color:#e2e8f0; color:#1e293b; padding:2px 6px; font-size:7.5pt; font-family:'Space Mono', monospace; border-radius:2px;">{{ skill.name }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </aside>
+
+    <!-- Right Main Column -->
+    <main style="padding: 1.5rem 0;">
+        <!-- Header -->
+        <header style="margin-bottom: 2rem;">
+            <h1 style="font-size: 2.8rem; font-weight: 800; color:#0f172a; line-height: 1.1; margin-bottom:0.2rem; letter-spacing:-1.5px;">{{ profile.name }}</h1>
+            <p style="font-size:1.3rem; color:#0284c7; font-weight:500; font-family:'Space Mono', monospace;">{{ profile.professional_title }}</p>
+        </header>
+
+        <!-- Summary -->
+        {% if cv.summary %}
+        <section style="margin-bottom: 2rem;">
+            <h2 style="font-size:11pt; font-weight:700; text-transform:uppercase; color:#0f172a; border-bottom:2px solid #0f172a; padding-bottom:0.3rem; margin-bottom:0.8rem;">Profile Summary</h2>
+            <p style="color:#334155; font-size:9.5pt;">{{ cv.summary }}</p>
+        </section>
+        {% endif %}
+
+        <!-- Experience -->
+        {% if experiences %}
+        <section style="margin-bottom: 2rem;">
+            <h2 style="font-size:11pt; font-weight:700; text-transform:uppercase; color:#0f172a; border-bottom:2px solid #0f172a; padding-bottom:0.3rem; margin-bottom:1rem;">Work Experience</h2>
+            {% for exp in experiences %}
+            <div style="margin-bottom: 1.5rem; page-break-inside: avoid;">
+                <div style="display:flex; justify-content:space-between; font-weight:700; font-size:10pt; color:#0f172a;">
+                    <span>{{ exp.position }}</span>
+                    <span style="font-family:'Space Mono', monospace; font-size:8.5pt; font-weight:400; color:#0284c7;">
+                        {{ exp.start_date|date:"Y M" }} &mdash; {% if exp.is_current %}Present{% else %}{{ exp.end_date|date:"Y M" }}{% endif %}
+                    </span>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:8.5pt; color:#64748b; margin-bottom:0.5rem;">
+                    <strong>{{ exp.company }}</strong>
+                    <span>{{ exp.location }}</span>
+                </div>
+                <p style="margin-bottom:0.5rem; color:#334155; font-size:9.2pt;">{{ exp.description }}</p>
+                {% if exp.responsibilities %}
+                <div style="margin-bottom:0.5rem; padding-left:1.2rem; font-size:9pt; color:#334155;">
+                    {{ exp.responsibilities|linebreaks }}
+                </div>
+                {% endif %}
+                {% if exp.achievements %}
+                <div style="font-size:9pt; color:#0f172a; font-style:italic; padding-left:1.2rem; margin-top:0.4rem;">
+                    <strong>Key Highlight:</strong> {{ exp.achievements }}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        <!-- Education -->
+        {% if education %}
+        <section style="margin-bottom: 2rem; page-break-inside: avoid;">
+            <h2 style="font-size:11pt; font-weight:700; text-transform:uppercase; color:#0f172a; border-bottom:2px solid #0f172a; padding-bottom:0.3rem; margin-bottom:1rem;">Education</h2>
+            {% for edu in education %}
+            <div style="margin-bottom:1rem;">
+                <div style="display:flex; justify-content:space-between; font-weight:700; font-size:9.5pt;">
+                    <span>{{ edu.degree }} &mdash; {{ edu.field }}</span>
+                    <span style="font-family:'Space Mono', monospace; font-size:8.5pt; font-weight:400; color:#64748b;">
+                        {{ edu.start_date|date:"Y M" }} &mdash; {% if edu.is_current %}Present{% else %}{{ edu.end_date|date:"Y M" }}{% endif %}
+                    </span>
+                </div>
+                <div style="font-size:8.5pt; color:#64748b;">{{ edu.university }}</div>
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        <!-- Achievements -->
+        {% if achievements %}
+        <section style="page-break-inside: avoid;">
+            <h2 style="font-size:11pt; font-weight:700; text-transform:uppercase; color:#0f172a; border-bottom:2px solid #0f172a; padding-bottom:0.3rem; margin-bottom:1rem;">Achievements</h2>
+            {% for ach in achievements %}
+            <div style="margin-bottom:0.8rem; font-size:9pt; color:#334155;">
+                <strong>{{ ach.title }}</strong> &mdash; <span>{{ ach.organization }} ({{ ach.date|date:"Y" }})</span>
+                <p style="color:#64748b; font-size:8.5pt; margin-top:0.2rem;">{{ ach.description }}</p>
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+    </main>
+</div>

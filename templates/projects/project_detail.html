@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<article class="case-study reveal">
+    <!-- Hero Header -->
+    <header class="case-study-hero">
+        <div class="container">
+            <span class="section-tag">// {{ ui.Case_Study|default:"Case Study" }}</span>
+            <h1 class="section-title" style="font-size:4rem; line-height:1.1; margin-bottom:1.5rem;">{{ project.title }}</h1>
+            <p style="font-size:1.3rem; color:var(--text-secondary); max-width:800px;">{{ project.short_description }}</p>
+        </div>
+    </header>
+
+    <!-- Meta Details Bar -->
+    <div class="container">
+        <div class="case-study-meta">
+            <div>
+                <span class="meta-col-title">{{ ui.Timeline|default:"Timeline" }}</span>
+                <p class="meta-col-value">{{ project.start_date|date:"Y M" }} &mdash; {% if project.end_date %}{{ project.end_date|date:"Y M" }}{% else %}{{ ui.Active|default:"Active" }}{% endif %}</p>
+            </div>
+            <div>
+                <span class="meta-col-title">{{ ui.Status|default:"Status" }}</span>
+                <p class="meta-col-value">{{ project.status }}</p>
+            </div>
+            <div>
+                <span class="meta-col-title">{{ ui.Role|default:"Role" }}</span>
+                <p class="meta-col-value">{{ project.role }}</p>
+            </div>
+            <div>
+                <span class="meta-col-title">{{ ui.Links|default:"Links" }}</span>
+                <div class="meta-col-value" style="display:flex; gap:1rem; font-family:var(--font-mono); font-size:0.85rem;">
+                    {% if project.github_url %}
+                    <a href="{{ project.github_url }}" target="_blank" style="border-bottom:1px solid var(--accent);">GitHub</a>
+                    {% endif %}
+                    {% if project.live_demo_url %}
+                    <a href="{{ project.live_demo_url }}" target="_blank" style="border-bottom:1px solid var(--accent);">Live Demo</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Case Study Grid -->
+    <div class="container case-study-layout">
+        <div>
+            <!-- Section 1: Overview & Narrative -->
+            {% if project.full_description %}
+            <section class="case-study-section">
+                <h3 class="case-study-h3">// {{ ui.Overview|default:"Overview" }}</h3>
+                <p style="font-size:1.1rem; line-height:1.8; color:var(--text-secondary);">{{ project.full_description|linebreaks }}</p>
+            </section>
+            {% endif %}
+
+            <!-- Section 2: Problem Definition -->
+            {% if project.problem %}
+            <section class="case-study-section">
+                <h3 class="case-study-h3">// {{ ui.The_Problem|default:"The Problem" }}</h3>
+                <p style="font-size:1.1rem; line-height:1.8; color:var(--text-secondary);">{{ project.problem|linebreaks }}</p>
+            </section>
+            {% endif %}
+
+            <!-- Section 3: The Solution -->
+            {% if project.solution %}
+            <section class="case-study-section">
+                <h3 class="case-study-h3">// {{ ui.The_Solution|default:"The Solution" }}</h3>
+                <p style="font-size:1.1rem; line-height:1.8; color:var(--text-secondary);">{{ project.solution|linebreaks }}</p>
+            </section>
+            {% endif %}
+
+            <!-- Section 4: Key Challenges -->
+            {% if project.challenges %}
+            <section class="case-study-section">
+                <h3 class="case-study-h3">// {{ ui.Key_Challenges|default:"Key Challenges" }}</h3>
+                <p style="font-size:1.1rem; line-height:1.8; color:var(--text-secondary);">{{ project.challenges|linebreaks }}</p>
+            </section>
+            {% endif %}
+
+            <!-- Section 5: Results & Metrics -->
+            {% if project.results %}
+            <section class="case-study-section">
+                <h3 class="case-study-h3">// {{ ui.Results_And_Metrics|default:"Results & Metrics" }}</h3>
+                <p style="font-size:1.1rem; line-height:1.8; color:var(--text-secondary);">{{ project.results|linebreaks }}</p>
+            </section>
+            {% endif %}
+
+            <!-- Gallery screenshots -->
+            {% if project.images.all %}
+            <section class="case-study-section">
+                <h3 class="case-study-h3">// {{ ui.Screenshots|default:"Screenshots" }}</h3>
+                <div class="case-study-gallery">
+                    {% for img in project.images.all %}
+                    <div class="gallery-item">
+                        <img src="{{ img.image.url }}" alt="{{ img.caption }}">
+                        {% if img.caption %}
+                        <p style="font-size:0.8rem; font-family:var(--font-mono); color:var(--text-muted); padding: 0.5rem 1rem;">
+                            {{ img.caption }}
+                        </p>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+            {% endif %}
+        </div>
+
+        <!-- Sidebar / Technologies -->
+        <aside>
+            <div style="position:sticky; top:120px; border:1px solid var(--border-color); padding:2rem; background-color:var(--bg-surface); border-radius:var(--border-radius-md);">
+                <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:1.5rem; border-bottom:1px solid var(--border-color); padding-bottom:0.5rem;">
+                    {{ ui.Technologies_Used|default:"Technologies" }}
+                </h3>
+                <div style="display:flex; flex-direction:column; gap:1rem;">
+                    {% for tech in project.technologies.all %}
+                    <div style="display:flex; align-items:center; gap:0.8rem;">
+                        {% if tech.icon %}<i class="{{ tech.icon }}" style="font-size:1.2rem; color:var(--accent);"></i>{% endif %}
+                        <span style="font-weight:600; font-size:0.95rem;">{{ tech.name }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </aside>
+    </div>
+</article>
+
+<!-- Related Projects Banner -->
+{% if related_projects %}
+<section class="section" style="background-color: var(--bg-surface-alt); border-top:1px solid var(--border-color); margin-top: 6rem;">
+    <div class="container">
+        <h3 class="case-study-h3" style="margin-bottom:3rem;">// {{ ui.Related_Projects|default:"Related Projects" }}</h3>
+        <div class="projects-grid">
+            {% for proj in related_projects %}
+            <div class="project-card reveal">
+                <div class="project-image-wrapper">
+                    {% if proj.cover_image %}
+                    <img src="{{ proj.cover_image.url }}" alt="{{ proj.title }}">
+                    {% endif %}
+                </div>
+                <div class="project-card-body">
+                    <h3 class="project-card-title">{{ proj.title }}</h3>
+                    <p class="project-card-text">{{ proj.short_description }}</p>
+                    <div class="project-card-links">
+                        <a href="{{ proj.get_absolute_url }}" class="project-card-link">{{ ui.View_Case_Study|default:"Case Study" }} &rarr;</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

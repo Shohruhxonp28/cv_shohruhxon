@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section">
+    <div class="container" style="max-width: 800px;">
+        <div class="section-header reveal">
+            <span class="section-tag">// {{ ui.Academic_Timeline|default:"Academic Timeline" }}</span>
+            <h1 class="section-title">{{ ui.Education_And_Learning|default:"Education & Learning" }}</h1>
+        </div>
+
+        <div class="timeline">
+            {% for edu in educations %}
+            <div class="timeline-item reveal">
+                <span class="timeline-date">
+                    {{ edu.start_date|date:"Y M" }} &mdash; {% if edu.is_current %}{{ ui.Present|default:"Present" }}{% else %}{{ edu.end_date|date:"Y M" }}{% endif %}
+                </span>
+                <h2 class="timeline-title">{{ edu.university }}</h2>
+                <h3 class="timeline-subtitle">{{ edu.degree }} &mdash; {{ edu.field }}</h3>
+                <div class="timeline-content">{{ edu.description|linebreaks }}</div>
+            </div>
+            {% endfor %}
+
+            {% if learning_items %}
+            <div style="margin: 4rem 0 2rem 0; border-top:1px dashed var(--border-color); padding-top:2rem;">
+                <h2 style="font-size:2rem; font-weight:700; margin-bottom:1.5rem;">{{ ui.Continuous_Learning|default:"Continuous Learning" }}</h2>
+            </div>
+            
+            {% for item in learning_items %}
+            <div class="timeline-item reveal">
+                <span class="timeline-date">
+                    {% if item.date %}{{ item.date|date:"Y M" }}{% else %}{{ ui.Continuous|default:"Continuous" }}{% endif %}
+                </span>
+                <h2 class="timeline-title">{{ item.title }}</h2>
+                <h3 class="timeline-subtitle" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--accent);">
+                    [{{ item.category|upper }}]
+                </h3>
+                <div class="timeline-content">
+                    {{ item.description|linebreaks }}
+                    {% if item.url %}
+                    <a href="{{ item.url }}" target="_blank" style="font-family:var(--font-mono); font-size:0.85rem; border-bottom:1px solid var(--accent); margin-top:0.5rem; display:inline-block;">
+                        {{ ui.View_Reference|default:"View Reference" }} &rarr;
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

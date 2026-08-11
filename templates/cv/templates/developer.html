@@ -1,0 +1,123 @@
+<div class="cv-developer" style="font-family:'Space Mono', monospace; color:#0f172a; line-height:1.4; font-size:9pt; border: 1px solid #0f172a; padding: 2rem;">
+    <!-- Monospace Header -->
+    <header style="border-bottom: 1px dashed #0f172a; padding-bottom: 1.5rem; margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: flex-start;">
+        <div>
+            <span style="font-size: 8pt; color:#64748b;">// DEVELOPER PROFILE ACTIVE</span>
+            <h1 style="font-size: 2.2rem; font-weight: 700; color:#0f172a; margin-top: 0.2rem; letter-spacing: -1px; text-transform: uppercase;">{{ profile.name }}</h1>
+            <p style="font-size: 1.05rem; color:#0284c7; font-weight: 700;">{{ profile.professional_title|upper }}</p>
+        </div>
+        <div style="text-align: right; font-size: 8pt; color:#475569; display:flex; flex-direction:column; gap:0.2rem;">
+            <span>LOC: {{ profile.location|upper }}</span>
+            <span>EML: {{ cv.contact_email }}</span>
+            <span>PHN: {{ cv.contact_phone }}</span>
+            {% if cv.contact_telegram %}<span>TG: {{ cv.contact_telegram|upper }}</span>{% endif %}
+            {% if cv.contact_github %}<span>GH: {{ cv.contact_github }}</span>{% endif %}
+        </div>
+    </header>
+
+    <!-- Console parameters -->
+    <div style="background-color:#f1f5f9; border: 1px solid #cbd5e1; padding: 1rem; margin-bottom: 2rem; font-size:8pt;">
+        <span style="color:#0f172a; font-weight:700;">sx$ env --show</span>
+        <div style="margin-top: 0.5rem; display:grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem;">
+            <div>BUILDING: {{ profile.currently_building }}</div>
+            <div>FOCUS: {{ profile.focus }}</div>
+            <div>STACK: {{ profile.stack }}</div>
+            <div>STATUS: {{ profile.system_status }}</div>
+        </div>
+    </div>
+
+    <!-- Summary -->
+    {% if cv.summary %}
+    <section style="margin-bottom: 2rem;">
+        <h2 style="font-size: 10pt; font-weight: 700; border-bottom: 1px solid #0f172a; padding-bottom: 0.2rem; margin-bottom: 0.8rem; text-transform: uppercase;">&gt; Summary</h2>
+        <p style="color:#334155;">{{ cv.summary }}</p>
+    </section>
+    {% endif %}
+
+    <!-- Experience -->
+    {% if experiences %}
+    <section style="margin-bottom: 2rem;">
+        <h2 style="font-size: 10pt; font-weight: 700; border-bottom: 1px solid #0f172a; padding-bottom: 0.2rem; margin-bottom: 1rem; text-transform: uppercase;">&gt; Experience log</h2>
+        {% for exp in experiences %}
+        <div style="margin-bottom: 1.5rem; page-break-inside: avoid;">
+            <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 9.5pt;">
+                <span>* {{ exp.position|upper }} @ {{ exp.company|upper }}</span>
+                <span style="font-size: 8pt; color:#64748b;">
+                    {{ exp.start_date|date:"Y.m" }} - {% if exp.is_current %}PRESENT{% else %}{{ exp.end_date|date:"Y.m" }}{% endif %}
+                </span>
+            </div>
+            <p style="font-size: 8pt; color:#64748b; margin-bottom: 0.5rem; font-style: italic;">Location: {{ exp.location }}</p>
+            <p style="margin-bottom: 0.5rem; color:#334155; font-family:'Space Grotesk', sans-serif; font-size:9.5pt;">{{ exp.description }}</p>
+            {% if exp.responsibilities %}
+            <div style="margin-bottom: 0.5rem; padding-left: 1.2rem; font-size: 8.5pt;">
+                {{ exp.responsibilities|linebreaks }}
+            </div>
+            {% endif %}
+            {% if exp.technologies %}
+            <p style="font-size: 8pt; color:#0284c7; margin-top:0.4rem;">
+                [STACK: {{ exp.technologies }}]
+            </p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    <!-- Skills -->
+    {% if skills_by_category %}
+    <section style="margin-bottom: 2rem;">
+        <h2 style="font-size: 10pt; font-weight: 700; border-bottom: 1px solid #0f172a; padding-bottom: 0.2rem; margin-bottom: 1rem; text-transform: uppercase;">&gt; Skills array</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; page-break-inside: avoid;">
+            {% for category, skills in skills_by_category.items %}
+            <div>
+                <h3 style="font-size: 8.5pt; font-weight: 700; color:#0284c7; margin-bottom: 0.5rem;">[ {{ category.name|upper }} ]</h3>
+                <div style="display: flex; flex-direction: column; gap: 0.2rem; font-size: 8.5pt; color:#475569;">
+                    {% for skill in skills %}
+                    <span>- {{ skill.name }} (Lvl: {{ skill.level }}/5, {{ skill.years_of_experience }} yrs)</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Education -->
+    {% if education %}
+    <section style="margin-bottom: 2rem; page-break-inside: avoid;">
+        <h2 style="font-size: 10pt; font-weight: 700; border-bottom: 1px solid #0f172a; padding-bottom: 0.2rem; margin-bottom: 1rem; text-transform: uppercase;">&gt; Education history</h2>
+        {% for edu in education %}
+        <div style="margin-bottom: 1rem;">
+            <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 9pt;">
+                <span>* {{ edu.degree|upper }} &mdash; {{ edu.field|upper }}</span>
+                <span style="font-size: 8pt; color:#64748b;">
+                    {{ edu.start_date|date:"Y.m" }} - {% if edu.is_current %}PRESENT{% else %}{{ edu.end_date|date:"Y.m" }}{% endif %}
+                </span>
+            </div>
+            <div style="font-size: 8pt; color:#64748b; font-style: italic;">{{ edu.university }}</div>
+        </div>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    <!-- Achievements -->
+    {% if achievements %}
+    <section style="margin-bottom: 2rem; page-break-inside: avoid;">
+        <h2 style="font-size: 10pt; font-weight: 700; border-bottom: 1px solid #0f172a; padding-bottom: 0.2rem; margin-bottom: 1rem; text-transform: uppercase;">&gt; Achievements logs</h2>
+        {% for ach in achievements %}
+        <div style="margin-bottom: 0.8rem; font-size: 8.5pt;">
+            <strong>{{ ach.title|upper }}</strong> &mdash; <span>{{ ach.organization|upper }} ({{ ach.date|date:"Y" }})</span>
+            <p style="color:#475569; font-size: 8pt; margin-top:0.2rem;">{{ ach.description }}</p>
+        </div>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    <!-- Languages -->
+    {% if cv.languages %}
+    <section style="page-break-inside: avoid;">
+        <h2 style="font-size: 10pt; font-weight: 700; border-bottom: 1px solid #0f172a; padding-bottom: 0.2rem; margin-bottom: 0.8rem; text-transform: uppercase;">&gt; System languages</h2>
+        <p style="color:#334155;">{{ cv.languages }}</p>
+    </section>
+    {% endif %}
+</div>

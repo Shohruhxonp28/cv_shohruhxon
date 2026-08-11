@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="section">
+    <div class="container blog-layout">
+        <!-- Main blog column -->
+        <div class="reveal">
+            <div class="section-header">
+                <span class="section-tag">// {{ ui.Logbook|default:"Logbook" }}</span>
+                <h1 class="section-title">{{ ui.Technical_Blog|default:"Technical Blog" }}</h1>
+            </div>
+
+            {% for post in posts %}
+            <article class="post-card reveal">
+                <span class="post-meta">
+                    <span><i class="far fa-calendar"></i> {{ post.pub_date|date:"N j, Y" }}</span>
+                    <span><i class="far fa-clock"></i> {{ post.reading_time }} min read</span>
+                    {% if post.category %}
+                    <span><i class="far fa-folder"></i> {{ post.category.name }}</span>
+                    {% endif %}
+                </span>
+                
+                <h2 class="post-card-title">
+                    <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
+                </h2>
+                
+                <p style="color:var(--text-secondary); margin-bottom:1.5rem;">
+                    {{ post.excerpt }}
+                </p>
+
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <a href="{{ post.get_absolute_url }}" style="font-family:var(--font-mono); font-size:0.85rem; font-weight:700; border-bottom:1px solid var(--accent); padding-bottom: 2px;">
+                        {{ ui.Read_Article|default:"Read Article" }} &rarr;
+                    </a>
+                </div>
+            </article>
+            {% empty %}
+            <p>{{ ui.No_articles_found|default:"No articles found matching criteria." }}</p>
+            {% endfor %}
+
+            <!-- Pagination controls -->
+            {% if is_paginated %}
+            <div style="display:flex; gap:1rem; font-family:var(--font-mono); font-size:0.85rem; margin-top:3rem;">
+                {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}" style="border:1px solid var(--border-color); padding:0.5rem 1rem;">&larr; Prev</a>
+                {% endif %}
+                {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}" style="border:1px solid var(--border-color); padding:0.5rem 1rem;">Next &rarr;</a>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Sidebar search / categories -->
+        <aside class="reveal">
+            <div style="position:sticky; top:120px; display:flex; flex-direction:column; gap:2rem;">
+                <!-- Search -->
+                <div style="border:1px solid var(--border-color); padding:2rem; background-color:var(--bg-surface); border-radius:var(--border-radius-md);">
+                    <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:1rem; font-family:var(--font-mono);">// {{ ui.Search|default:"Search" }}</h3>
+                    <form method="get" action="{% url 'blog:post_list' %}" style="display:flex; gap:0.5rem;">
+                        <input type="text" name="q" value="{{ request.GET.q }}" placeholder="Type keywords..." style="flex-grow:1; padding:0.5rem 0.8rem; background-color:var(--bg-surface-alt); border:1px solid var(--border-color); color:inherit; outline:none;">
+                        <button type="submit" class="btn btn-primary" style="padding:0.5rem 1rem;"><i class="fas fa-search"></i></button>
+                    </form>
+                </div>
+
+                <!-- Categories -->
+                <div style="border:1px solid var(--border-color); padding:2rem; background-color:var(--bg-surface); border-radius:var(--border-radius-md);">
+                    <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:1rem; font-family:var(--font-mono);">// {{ ui.Categories|default:"Categories" }}</h3>
+                    <ul style="display:flex; flex-direction:column; gap:0.5rem; font-size:0.95rem;">
+                        <li><a href="{% url 'blog:post_list' %}" style="border-bottom:1px solid transparent;">{{ ui.All|default:"All" }}</a></li>
+                        {% for cat in categories %}
+                        <li><a href="?category={{ cat.slug }}" style="border-bottom:1px solid transparent;">{{ cat.name }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <!-- Tags -->
+                <div style="border:1px solid var(--border-color); padding:2rem; background-color:var(--bg-surface); border-radius:var(--border-radius-md);">
+                    <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:1rem; font-family:var(--font-mono);">// {{ ui.Tags|default:"Tags" }}</h3>
+                    <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                        {% for tag in tags %}
+                        <a href="?tag={{ tag.slug }}" class="tech-badge" style="background-color:var(--bg-surface-alt); border:1px solid var(--border-color);">#{{ tag.name }}</a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+</section>
+{% endblock %}

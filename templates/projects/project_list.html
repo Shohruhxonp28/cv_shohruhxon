@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-tag">// {{ ui.Showcase|default:"Showcase" }}</span>
+            <h1 class="section-title">{{ ui.Projects|default:"Projects" }}</h1>
+        </div>
+
+        <div class="projects-grid">
+            {% for project in projects %}
+            <div class="project-card reveal">
+                <div class="project-image-wrapper">
+                    {% if project.cover_image %}
+                    <img src="{{ project.cover_image.url }}" alt="{{ project.title }}">
+                    {% endif %}
+                </div>
+                <div class="project-card-body">
+                    <h2 class="project-card-title">{{ project.title }}</h2>
+                    <p class="project-card-text">{{ project.short_description }}</p>
+                    
+                    <div class="tech-badges" style="margin-bottom: 1.5rem;">
+                        {% for tech in project.technologies.all %}
+                        <span class="tech-badge">{{ tech.name }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <div class="project-card-links">
+                        <a href="{{ project.get_absolute_url }}" class="project-card-link">{{ ui.View_Case_Study|default:"Case Study" }} &rarr;</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>{{ ui.No_records_found|default:"No records found." }}</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

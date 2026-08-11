@@ -1,0 +1,34 @@
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-top">
+            <div>
+                <h3 style="font-size: 1.5rem; font-weight:700; margin-bottom:1rem;">{{ profile.name }}</h3>
+                <p style="color:var(--text-secondary); font-size:0.95rem; max-width:400px;">
+                    {{ profile.resume_headline }}
+                </p>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:1rem;">
+                <div style="display:flex; gap:1.5rem; font-size:1.2rem;">
+                    {% if profile.github %}
+                    <a href="{{ profile.github }}" target="_blank"><i class="fab fa-github"></i></a>
+                    {% endif %}
+                    {% if profile.linkedin %}
+                    <a href="{{ profile.linkedin }}" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    {% endif %}
+                    {% if profile.telegram %}
+                    <a href="{{ profile.telegram }}" target="_blank"><i class="fab fa-telegram"></i></a>
+                    {% endif %}
+                </div>
+                <a href="{% url 'cv:cv_download' %}" style="font-family:var(--font-mono); font-size:0.85rem; border-bottom:1px solid var(--accent); padding-bottom: 2px;">
+                    {{ ui.Download_CV|default:"Download CV" }}
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; {% now "Y" %} {{ profile.name }}. {{ ui.All_rights_reserved|default:"All rights reserved." }}</p>
+            <p style="font-family:var(--font-mono); font-size:0.8rem;">
+                {{ ui.Built_with_Python_Django|default:"Built with Python + Django" }}
+            </p>
+        </div>
+    </div>
+</footer>

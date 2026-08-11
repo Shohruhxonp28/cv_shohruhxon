@@ -1,0 +1,57 @@
+{% load i18n %}
+<header class="site-header">
+    <div class="container nav-container">
+        <a href="{% url 'core:home' %}" class="nav-logo">
+            {{ site_settings.site_name|slice:":1" }}<span>{{ site_settings.site_name|slice:"1:2" }}</span>
+        </a>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-label="Toggle Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Navbar Menu Wrap -->
+        <div class="nav-menu-wrapper" id="nav-menu-wrapper">
+            <nav class="nav-menu">
+                <a href="{% url 'core:home' %}" class="nav-link">{{ ui.Home|default:"Home" }}</a>
+                <a href="{% url 'core:about' %}" class="nav-link">{{ ui.About|default:"About" }}</a>
+                <a href="{% url 'portfolio:experience_list' %}" class="nav-link">{{ ui.Experience|default:"Experience" }}</a>
+                <a href="{% url 'portfolio:skill_list' %}" class="nav-link">{{ ui.Skills|default:"Skills" }}</a>
+                <a href="{% url 'projects:project_list' %}" class="nav-link">{{ ui.Projects|default:"Projects" }}</a>
+                <a href="{% url 'portfolio:education_list' %}" class="nav-link">{{ ui.Education|default:"Education" }}</a>
+                <a href="{% url 'portfolio:achievement_list' %}" class="nav-link">{{ ui.Achievements|default:"Achievements" }}</a>
+                <a href="{% url 'blog:post_list' %}" class="nav-link">{{ ui.Blog|default:"Blog" }}</a>
+                <a href="{% url 'cv:cv_detail' %}" class="nav-link">{{ ui.CV|default:"CV" }}</a>
+            </nav>
+        </div>
+
+        <div class="nav-controls">
+            <!-- Language Switcher -->
+            <div class="lang-switcher">
+                {% get_current_language as LANGUAGE_CODE %}
+                {% get_available_languages as LANGUAGES %}
+                {% get_language_info_list for LANGUAGES as langs %}
+                {% for lang in langs %}
+                    <form action="{% url 'set_language' %}" method="post" style="display:inline;">
+                        {% csrf_token %}
+                        <input name="next" type="hidden" value="{{ request.get_full_path|slice:"3:" }}">
+                        <input name="language" type="hidden" value="{{ lang.code }}">
+                        <button type="submit" class="lang-btn {% if lang.code == LANGUAGE_CODE %}active{% endif %}" style="background:none; border:none; color:inherit; cursor:pointer; font-family:inherit;">
+                            {{ lang.code|upper }}
+                        </button>
+                    </form>
+                {% endfor %}
+            </div>
+
+            <!-- Theme Toggler -->
+            <button id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Toggle Theme">
+                <i class="fas fa-sun" id="theme-sun"></i>
+            </button>
+
+            <!-- Contact Button -->
+            <a href="{% url 'contact:contact' %}" class="contact-cta-btn">{{ ui.Connect|default:"Connect" }}</a>
+        </div>
+    </div>
+</header>

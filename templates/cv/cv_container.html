@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <!-- Interactive Action Controls -->
+        <div class="cv-action-bar reveal">
+            <span class="section-tag">// {{ ui.Active_Template|default:"Template" }}: {{ cv.get_cv_template_display }}</span>
+            <div style="display:flex; gap:1.5rem;">
+                <button onclick="window.print();" class="btn btn-secondary">
+                    <i class="fas fa-print"></i> {{ ui.Print_CV|default:"Print CV" }}
+                </button>
+                <a href="{% url 'cv:cv_download' %}" class="btn btn-primary">
+                    <i class="fas fa-download"></i> {{ ui.Download_PDF|default:"Download PDF" }}
+                </a>
+            </div>
+        </div>
+
+        <!-- Render active CV layout -->
+        <div class="cv-container reveal">
+            {% if cv.cv_template == 'minimal' %}
+                {% include 'cv/templates/minimal.html' %}
+            {% elif cv.cv_template == 'modern' %}
+                {% include 'cv/templates/modern.html' %}
+            {% else %}
+                {% include 'cv/templates/developer.html' %}
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

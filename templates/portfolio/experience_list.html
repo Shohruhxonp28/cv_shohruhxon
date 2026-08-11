@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section">
+    <div class="container" style="max-width: 800px;">
+        <div class="section-header reveal">
+            <span class="section-tag">// {{ ui.Timeline|default:"Timeline" }}</span>
+            <h1 class="section-title">{{ ui.Experience|default:"Experience" }}</h1>
+        </div>
+
+        <div class="timeline">
+            {% for exp in experiences %}
+            <div class="timeline-item reveal">
+                <span class="timeline-date">
+                    {{ exp.start_date|date:"Y M" }} &mdash; {% if exp.is_current %}{{ ui.Present|default:"Present" }}{% else %}{{ exp.end_date|date:"Y M" }}{% endif %}
+                </span>
+                
+                <h2 class="timeline-title">{{ exp.position }}</h2>
+                <h3 class="timeline-subtitle" style="font-size:1.2rem;">
+                    {{ exp.company }} <span style="font-weight:400; font-size:0.95rem; color:var(--text-muted);">| {{ exp.location }}</span>
+                </h3>
+
+                <div class="timeline-content">
+                    <p style="margin-bottom: 1.5rem;">{{ exp.description }}</p>
+                    
+                    {% if exp.responsibilities %}
+                    <h4 style="font-weight: 700; margin-bottom: 0.5rem; color: var(--text-primary);">{{ ui.Responsibilities|default:"Responsibilities" }}:</h4>
+                    <div style="margin-bottom: 1.5rem; padding-left: 1.2rem;">
+                        {{ exp.responsibilities|linebreaks }}
+                    </div>
+                    {% endif %}
+
+                    {% if exp.achievements %}
+                    <h4 style="font-weight: 700; margin-bottom: 0.5rem; color: var(--text-primary);">{{ ui.Key_Achievements|default:"Key Achievements" }}:</h4>
+                    <div style="margin-bottom: 1.5rem; padding-left: 1.2rem; font-style: italic;">
+                        {{ exp.achievements|linebreaks }}
+                    </div>
+                    {% endif %}
+
+                    {% if exp.tech_list %}
+                    <div class="tech-badges">
+                        {% for tech in exp.tech_list %}
+                        <span class="tech-badge">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <p>{{ ui.No_records_found|default:"No records found." }}</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

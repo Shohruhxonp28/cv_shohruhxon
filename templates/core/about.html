@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="section">
+    <div class="container" style="display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 4rem; align-items: start;">
+        <!-- Left Side: Profile Card -->
+        <div class="reveal">
+            {% if profile.profile_image %}
+            <div style="border: 1px solid var(--border-color); padding: 1rem; border-radius: var(--border-radius-md); background-color: var(--bg-surface); margin-bottom: 2rem;">
+                <img src="{{ profile.profile_image.url }}" alt="{{ profile.name }}" style="width:100%; height:auto; display:block; border-radius: var(--border-radius-sm);">
+            </div>
+            {% endif %}
+            
+            <h1 style="font-size: 2.5rem; font-weight:700; margin-bottom:0.5rem;">{{ profile.name }}</h1>
+            <p style="font-family:var(--font-mono); color:var(--accent); margin-bottom: 1.5rem;">{{ profile.professional_title }}</p>
+            
+            <div style="font-size: 0.95rem; color: var(--text-secondary); display:flex; flex-direction:column; gap:0.8rem; border-top:1px solid var(--border-color); padding-top: 1.5rem;">
+                <div><strong style="color:var(--text-primary);">{{ ui.Location|default:"Location" }}:</strong> {{ profile.location }}</div>
+                <div><strong style="color:var(--text-primary);">{{ ui.Email|default:"Email" }}:</strong> {{ profile.email }}</div>
+                {% if profile.phone %}
+                <div><strong style="color:var(--text-primary);">{{ ui.Phone|default:"Phone" }}:</strong> {{ profile.phone }}</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Right Side: Narrative Biography -->
+        <div class="reveal">
+            <span class="section-tag">// {{ ui.About|default:"About" }}</span>
+            <h2 class="section-title" style="margin-bottom: 2rem;">{{ ui.My_Story|default:"My Story" }}</h2>
+            
+            <div style="font-size: 1.1rem; line-height: 1.8; color: var(--text-secondary); display:flex; flex-direction:column; gap:1.5rem; margin-bottom: 4rem;">
+                {{ profile.full_biography|linebreaks }}
+            </div>
+
+            <!-- Professional Philosophy -->
+            {% if profile.full_biography %}
+            <div style="background-color:var(--bg-surface-alt); padding: 2rem; border-left: 3px solid var(--accent); margin-bottom: 4rem;">
+                <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:0.8rem; font-family:var(--font-mono);">
+                    // {{ ui.Philosophy|default:"Philosophy" }}
+                </h3>
+                <p style="font-style:italic; color:var(--text-secondary);">
+                    {{ profile.resume_headline }}
+                </p>
+            </div>
+            {% endif %}
+
+            <!-- Education & Learning Timeline -->
+            <h3 class="case-study-h3" style="margin-bottom: 2.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                {{ ui.Education_And_Learning|default:"Education & Learning" }}
+            </h3>
+
+            <div class="timeline">
+                <!-- University entries -->
+                {% for edu in educations %}
+                <div class="timeline-item">
+                    <span class="timeline-date">{{ edu.start_date|date:"Y" }} &mdash; {% if edu.is_current %}{{ ui.Present|default:"Present" }}{% else %}{{ edu.end_date|date:"Y" }}{% endif %}</span>
+                    <h4 class="timeline-title">{{ edu.university }}</h4>
+                    <p class="timeline-subtitle">{{ edu.degree }} in {{ edu.field }}</p>
+                    <div class="timeline-content">{{ edu.description|linebreaks }}</div>
+                </div>
+                {% endfor %}
+
+                <!-- Self learning / courses entries -->
+                {% for item in learning_items %}
+                <div class="timeline-item">
+                    <span class="timeline-date">{% if item.date %}{{ item.date|date:"Y M" }}{% else %}{{ ui.Continuous|default:"Continuous" }}{% endif %}</span>
+                    <h4 class="timeline-title">{{ item.title }}</h4>
+                    <p class="timeline-subtitle" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--accent);">
+                        [{{ item.category|upper }}]
+                    </p>
+                    <div class="timeline-content">
+                        {{ item.description|linebreaks }}
+                        {% if item.url %}
+                        <a href="{{ item.url }}" target="_blank" style="font-family:var(--font-mono); font-size:0.8rem; border-bottom:1px solid var(--accent); margin-top:0.5rem; display:inline-block;">
+                            {{ ui.View_Reference|default:"View Reference" }} &rarr;
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

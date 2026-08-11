@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-tag">// {{ ui.Expertise|default:"Expertise" }}</span>
+            <h1 class="section-title">{{ ui.Skills|default:"Skills" }}</h1>
+        </div>
+
+        <div class="skills-grid">
+            {% for category in categories %}
+            <div class="skill-category-card reveal">
+                <h2 class="skill-category-title">
+                    {% if category.icon %}<i class="{{ category.icon }}"></i>{% endif %}
+                    {{ category.name }}
+                </h2>
+                
+                <div class="skills-list-wrapper">
+                    {% for skill in category.skills.all %}
+                    <div class="skill-row">
+                        <div class="skill-info">
+                            <div>
+                                <span class="skill-name">{{ skill.name }}</span>
+                                <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted); margin-left: 0.5rem;">
+                                    ({{ skill.years_of_experience }} {{ ui.Yrs|default:"yrs" }})
+                                </span>
+                            </div>
+                            <div class="skill-level-bars">
+                                {% for i in "12345" %}
+                                <span class="skill-bar {% if forloop.counter <= skill.level %}active{% endif %}"></span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% if skill.description %}
+                        <p class="skill-description">{{ skill.description }}</p>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% empty %}
+            <p>{{ ui.No_records_found|default:"No records found." }}</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

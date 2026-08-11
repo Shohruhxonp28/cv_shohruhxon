@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-tag">// {{ ui.Milestones|default:"Milestones" }}</span>
+            <h1 class="section-title">{{ ui.Achievements|default:"Achievements" }}</h1>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+            {% for ach in achievements %}
+            <div class="skill-category-card reveal" style="display:flex; flex-direction:column; justify-content:space-between; min-height: 250px;">
+                <div>
+                    <span style="font-family:var(--font-mono); font-size:0.8rem; color:var(--accent); display:block; margin-bottom: 0.5rem;">
+                        {{ ach.date|date:"Y F" }}
+                    </span>
+                    <h2 style="font-size:1.5rem; font-weight:700; margin-bottom: 0.8rem; line-height:1.2;">{{ ach.title }}</h2>
+                    <p style="color:var(--text-secondary); font-size:0.95rem; margin-bottom:1.5rem;">{{ ach.description }}</p>
+                </div>
+                
+                <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-color); padding-top:1rem; font-family:var(--font-mono); font-size:0.8rem;">
+                    <span>{{ ach.organization }}</span>
+                    {% if ach.external_url %}
+                    <a href="{{ ach.external_url }}" target="_blank" style="border-bottom:1px solid var(--accent); padding-bottom:1px;">
+                        {{ ui.Verify|default:"Verify" }} &rarr;
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <p>{{ ui.No_records_found|default:"No records found." }}</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="section">
+    <div class="container hero-wrapper">
+        <div class="reveal">
+            <div class="hero-meta">
+                <span class="status-dot"></span>
+                <span>{{ ui.Status|default:"STATUS" }}: {{ profile.system_status }}</span>
+            </div>
+            
+            <h1 class="hero-title">
+                {{ profile.name }}
+            </h1>
+            <p class="hero-subtitle">
+                {{ profile.professional_title }}
+            </p>
+            
+            <p style="font-size: 1.15rem; color: var(--text-secondary); max-width: 600px; margin-bottom: 3rem;">
+                {{ profile.short_bio }}
+            </p>
+
+            <div class="hero-actions">
+                <a href="{% url 'projects:project_list' %}" class="btn btn-primary">{{ ui.Projects|default:"Projects" }}</a>
+                <a href="{% url 'cv:cv_detail' %}" class="btn btn-secondary">{{ ui.CV|default:"CV" }}</a>
+            </div>
+        </div>
+
+        <!-- Terminal Widget -->
+        <div class="reveal">
+            <div class="terminal">
+                <div class="terminal-header">
+                    <div class="terminal-buttons">
+                        <span class="terminal-btn close"></span>
+                        <span class="terminal-btn minimize"></span>
+                        <span class="terminal-btn maximize"></span>
+                    </div>
+                    <span class="terminal-title">shohruhxon@dev-env:~</span>
+                </div>
+                <div class="terminal-body">
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">sx$</span> <span class="terminal-command" id="terminal-typewriter" data-text="python manage.py runserver"></span>
+                    </div>
+                    <div class="terminal-line" style="margin-top: 1.5rem;">
+                        <span class="terminal-output">System initialized. Active profile loaded.</span>
+                    </div>
+                    <div class="terminal-line" style="margin-top: 1rem;">
+                        <span style="color: #ecc48d;">BUILDING:</span> <span>{{ profile.currently_building }}</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span style="color: #addb67;">FOCUS:</span> <span>{{ profile.focus }}</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span style="color: #7fdbca;">STACK:</span> <span>{{ profile.stack }}</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span style="color: #c792ea;">AVAILABILITY:</span> <span>{{ profile.availability }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Dynamic Statistics Banner -->
+<section style="background-color: var(--bg-surface-alt); padding: 3rem 0; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container stats-banner reveal">
+        <div class="stat-item">
+            <span class="stat-number">{{ stats.years_experience }}+</span>
+            <span class="stat-label">{{ ui.Years_of_experience|default:"Years Exp" }}</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">{{ stats.projects_completed }}</span>
+            <span class="stat-label">{{ ui.Projects_completed|default:"Projects" }}</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">{{ stats.skills_count }}</span>
+            <span class="stat-label">{{ ui.Technologies|default:"Technologies" }}</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">{{ stats.articles_count }}</span>
+            <span class="stat-label">{{ ui.Articles|default:"Articles" }}</span>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Projects -->
+<section class="section">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-tag">// {{ ui.Projects|default:"Projects" }}</span>
+            <h2 class="section-title">{{ ui.Selected_Works|default:"Selected Works" }}</h2>
+        </div>
+        
+        <div class="projects-grid">
+            {% for project in featured_projects %}
+            <div class="project-card reveal">
+                <div class="project-image-wrapper">
+                    {% if project.cover_image %}
+                    <img src="{{ project.cover_image.url }}" alt="{{ project.title }}">
+                    {% endif %}
+                </div>
+                <div class="project-card-body">
+                    <h3 class="project-card-title">{{ project.title }}</h3>
+                    <p class="project-card-text">{{ project.short_description }}</p>
+                    
+                    <div class="tech-badges" style="margin-bottom: 1.5rem;">
+                        {% for tech in project.technologies.all %}
+                        <span class="tech-badge">{{ tech.name }}</span>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="project-card-links">
+                        <a href="{{ project.get_absolute_url }}" class="project-card-link">{{ ui.View_Case_Study|default:"Case Study &rarr;" }}</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- About Preview & Skills -->
+<section class="section" style="background-color: var(--bg-surface);">
+    <div class="container" style="display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 4rem; align-items: start;">
+        <div class="reveal">
+            <span class="section-tag">// {{ ui.About|default:"About" }}</span>
+            <h2 class="section-title" style="margin-bottom: 2rem;">{{ ui.Who_Am_I|default:"Who am I" }}</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                {{ profile.full_biography|truncatewords:60 }}
+            </p>
+            <a href="{% url 'core:about' %}" class="btn btn-secondary">{{ ui.Read_More|default:"Read More" }}</a>
+        </div>
+        
+        <div class="reveal">
+            <h3 style="font-size: 1.5rem; font-weight:700; margin-bottom: 2rem;">{{ ui.Key_Skills|default:"Key Skills" }}</h3>
+            <div class="skills-grid" style="grid-template-columns: 1fr;">
+                {% for category in skill_categories|slice:":2" %}
+                <div class="skill-category-card" style="margin-bottom: 1.5rem;">
+                    <h4 class="skill-category-title">
+                        {% if category.icon %}<i class="{{ category.icon }}"></i>{% endif %}
+                        {{ category.name }}
+                    </h4>
+                    <div class="skills-list-wrapper">
+                        {% for skill in category.skills.all|slice:":4" %}
+                        <div class="skill-row">
+                            <div class="skill-info">
+                                <span class="skill-name">{{ skill.name }}</span>
+                                <div class="skill-level-bars">
+                                    {% for i in "12345" %}
+                                    <span class="skill-bar {% if forloop.counter <= skill.level %}active{% endif %}"></span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

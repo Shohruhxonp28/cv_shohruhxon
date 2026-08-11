@@ -1,0 +1,85 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ request.LANGUAGE_CODE }}" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block seo_title %}{{ profile.seo_title }}{% endblock %}</title>
+    
+    <!-- Meta tags -->
+    <meta name="description" content="{% block seo_description %}{{ profile.seo_description }}{% endblock %}">
+    <link rel="canonical" href="{{ request.build_absolute_uri }}">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta property="og:title" content="{% block og_title %}{{ profile.seo_title }}{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}{{ profile.seo_description }}{% endblock %}">
+    {% if profile.profile_image %}
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ profile.profile_image.url }}">
+    {% endif %}
+    
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="{{ request.build_absolute_uri }}">
+    <meta name="twitter:title" content="{% block twitter_title %}{{ profile.seo_title }}{% endblock %}">
+    <meta name="twitter:description" content="{% block twitter_description %}{{ profile.seo_description }}{% endblock %}">
+    {% if profile.profile_image %}
+    <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{{ profile.profile_image.url }}">
+    {% endif %}
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Icons (FontAwesome & Devicon) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
+    
+    <!-- Theme Variables (Loads first to prevent flash) -->
+    <link rel="stylesheet" href="{% static 'css/themes.css' %}">
+    <script src="{% static 'js/theme.js' %}"></script>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="{% static 'css/main.css' %}?v=2">
+    {% block extra_css %}{% endblock %}
+    
+    <!-- Favicon -->
+    {% if site_settings.favicon %}
+    <link rel="icon" type="image/png" href="{{ site_settings.favicon.url }}">
+    {% endif %}
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "{{ profile.name }}",
+        "jobTitle": "{{ profile.professional_title }}",
+        "url": "{{ request.scheme }}://{{ request.get_host }}",
+        "sameAs": [
+            "{{ profile.github }}",
+            "{{ profile.linkedin }}"
+        ],
+        "worksFor": {
+            "@type": "Organization",
+            "name": "Freelance"
+        }
+    }
+    </script>
+</head>
+<body>
+    {% include '_navbar.html' %}
+    
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    {% include '_footer.html' %}
+
+    <!-- Client script files -->
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

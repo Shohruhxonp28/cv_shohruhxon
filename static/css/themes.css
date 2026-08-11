@@ -1,0 +1,76 @@
+/* Theme Definitions - Premium Dark / Light Mode Styles */
+
+:root {
+    /* Fonts */
+    --font-primary: 'Space Grotesk', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+
+    /* Transition speeds */
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    
+    /* Layout Sizes */
+    --max-width: 1200px;
+    --border-radius-sm: 2px;
+    --border-radius-md: 4px;
+    --border-radius-lg: 8px;
+}
+
+/* Light Theme Variables */
+[data-theme="light"] {
+    --bg-base: #f7f9fa;
+    --bg-surface: #ffffff;
+    --bg-surface-alt: #f0f3f5;
+    --bg-terminal: #0d0f12;
+    
+    --text-primary: #121416;
+    --text-secondary: #4a545c;
+    --text-muted: #85929E;
+    
+    --border-color: #e2e8f0;
+    --border-color-dark: #cbd5e1;
+    
+    --accent: #0f172a;
+    --accent-hover: #1e293b;
+    --accent-rgb: 15, 23, 42;
+    
+    --accent-glow: rgba(15, 23, 42, 0.05);
+    
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    
+    --badge-bg: #e2e8f0;
+    --badge-text: #334155;
+    
+    --status-online: #10b981;
+}
+
+/* Dark Theme Variables */
+[data-theme="dark"] {
+    --bg-base: #0a0b0d;
+    --bg-surface: #111316;
+    --bg-surface-alt: #171a1e;
+    --bg-terminal: #0d0f12;
+    
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #475569;
+    
+    --border-color: #1e293b;
+    --border-color-dark: #334155;
+    
+    --accent: #38bdf8;
+    --accent-hover: #7dd3fc;
+    --accent-rgb: 56, 189, 248;
+    
+    --accent-glow: rgba(56, 189, 248, 0.1);
+    
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+    
+    --badge-bg: #1e293b;
+    --badge-text: #94a3b8;
+    
+    --status-online: #34d399;
+}
