@@ -1,9 +1,7 @@
 {% load i18n %}
 <header class="site-header">
     <div class="container nav-container">
-        <a href="{% url 'core:home' %}" class="nav-logo">
-            {{ site_settings.site_name|slice:":1" }}<span>{{ site_settings.site_name|slice:"1:2" }}</span>
-        </a>
+        <!-- Logo removed as requested -->
 
         <!-- Mobile Menu Toggle Button -->
         <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-label="Toggle Menu">
@@ -29,20 +27,28 @@
 
         <div class="nav-controls">
             <!-- Language Switcher -->
-            <div class="lang-switcher">
+            <div class="lang-dropdown">
                 {% get_current_language as LANGUAGE_CODE %}
-                {% get_available_languages as LANGUAGES %}
-                {% get_language_info_list for LANGUAGES as langs %}
-                {% for lang in langs %}
-                    <form action="{% url 'set_language' %}" method="post" style="display:inline;">
-                        {% csrf_token %}
-                        <input name="next" type="hidden" value="{{ request.get_full_path|slice:"3:" }}">
-                        <input name="language" type="hidden" value="{{ lang.code }}">
-                        <button type="submit" class="lang-btn {% if lang.code == LANGUAGE_CODE %}active{% endif %}" style="background:none; border:none; color:inherit; cursor:pointer; font-family:inherit;">
-                            {{ lang.code|upper }}
-                        </button>
-                    </form>
-                {% endfor %}
+                <button class="lang-dropdown-toggle">
+                    <i class="fas fa-globe"></i>
+                    <span>{{ LANGUAGE_CODE|upper }}</span>
+                    <i class="fas fa-chevron-down" style="font-size: 0.7em;"></i>
+                </button>
+                <div class="lang-dropdown-menu">
+                    {% get_available_languages as LANGUAGES %}
+                    {% get_language_info_list for LANGUAGES as langs %}
+                    {% for lang in langs %}
+                        <form action="{% url 'set_language' %}" method="post">
+                            {% csrf_token %}
+                            <input name="next" type="hidden" value="{{ request.get_full_path|slice:"3:" }}">
+                            <input name="language" type="hidden" value="{{ lang.code }}">
+                            <button type="submit" class="lang-dropdown-item {% if lang.code == LANGUAGE_CODE %}active{% endif %}">
+                                <span class="lang-name">{{ lang.name_local|title }}</span>
+                                <span class="lang-code">{{ lang.code|upper }}</span>
+                            </button>
+                        </form>
+                    {% endfor %}
+                </div>
             </div>
 
             <!-- Theme Toggler -->
