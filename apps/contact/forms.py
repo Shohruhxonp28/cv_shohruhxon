@@ -12,7 +12,7 @@ class ContactForm(forms.ModelForm):
 
     class Meta:
         model = ContactMessage
-        fields = ['name', 'email', 'subject', 'message']
+        fields = ['name', 'email', 'phone', 'message']
         widgets = {
             'name': forms.TextInput(attrs={
                 'class': 'form-input', 
@@ -24,10 +24,10 @@ class ContactForm(forms.ModelForm):
                 'placeholder': _('Your Email'),
                 'id': 'contact_email_input'
             }),
-            'subject': forms.TextInput(attrs={
+            'phone': forms.TextInput(attrs={
                 'class': 'form-input', 
-                'placeholder': _('Subject'),
-                'id': 'contact_subject_input'
+                'placeholder': _('Phone Number'),
+                'id': 'contact_phone_input'
             }),
             'message': forms.Textarea(attrs={
                 'class': 'form-input form-textarea', 

@@ -3,10 +3,10 @@ from .models import ContactMessage
 
 @admin.register(ContactMessage)
 class ContactMessageAdmin(admin.ModelAdmin):
-    list_display = ('name', 'email', 'subject', 'created_at', 'is_read')
+    list_display = ('name', 'email', 'phone', 'created_at', 'is_read')
     list_filter = ('is_read', 'created_at')
-    search_fields = ('name', 'email', 'subject', 'message')
-    readonly_fields = ('name', 'email', 'subject', 'message', 'created_at')
+    search_fields = ('name', 'email', 'phone', 'message')
+    readonly_fields = ('name', 'email', 'phone', 'message', 'created_at')
     ordering = ('-created_at',)
 
     def has_add_permission(self, request):
