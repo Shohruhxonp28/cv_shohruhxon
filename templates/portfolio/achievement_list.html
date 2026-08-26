@@ -13,9 +13,13 @@
             <div class="achievement-card reveal">
                 {% if ach.image %}
                 <div class="achievement-image-wrapper">
-                    <a href="{{ ach.image.url }}" target="_blank" title="{{ ach.title }}">
+                    {% if ach.external_url %}
+                    <a href="{{ ach.external_url }}" target="_blank" rel="noopener noreferrer" title="{{ ach.title }}">
                         <img src="{{ ach.image.url }}" alt="{{ ach.title }}">
                     </a>
+                    {% else %}
+                    <img src="{{ ach.image.url }}" alt="{{ ach.title }}">
+                    {% endif %}
                 </div>
                 {% endif %}
                 <div class="achievement-card-body">
@@ -23,24 +27,25 @@
                         <span class="achievement-date">
                             {{ ach.date|date:"Y F" }}
                         </span>
-                        <h2 class="achievement-title">{{ ach.title }}</h2>
+                        <h2 class="achievement-title">
+                            {% if ach.external_url %}
+                            <a href="{{ ach.external_url }}" target="_blank" rel="noopener noreferrer">{{ ach.title }}</a>
+                            {% else %}
+                            {{ ach.title }}
+                            {% endif %}
+                        </h2>
                         <p class="achievement-desc">{{ ach.description }}</p>
                     </div>
                     
                     <div class="achievement-footer">
                         <span class="achievement-org">{{ ach.organization }}</span>
+                        {% if ach.external_url %}
                         <div class="achievement-links">
-                            {% if ach.image %}
-                            <a href="{{ ach.image.url }}" target="_blank" class="achievement-link">
-                                {{ ui.Certificate|default:"Rasm / Sertifikat" }} &nearr;
-                            </a>
-                            {% endif %}
-                            {% if ach.external_url %}
-                            <a href="{{ ach.external_url }}" target="_blank" class="achievement-link">
+                            <a href="{{ ach.external_url }}" target="_blank" rel="noopener noreferrer" class="achievement-link">
                                 {{ ui.Verify|default:"Verify" }} &rarr;
                             </a>
-                            {% endif %}
                         </div>
+                        {% endif %}
                     </div>
                 </div>
             </div>
