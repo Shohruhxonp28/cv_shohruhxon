@@ -8,7 +8,6 @@ __pycache__/
 .Python
 env/
 .venv/
-media/
 staticfiles/
 .DS_Store
 
