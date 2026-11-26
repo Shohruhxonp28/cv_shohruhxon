@@ -107,3 +107,4 @@ Loyiha **Render** bulutli platformasiga joylashtirishga tayyor holatda sozlangan
     *   `SECRET_KEY` - xavfsiz tasodifiy satr.
     *   `ALLOWED_HOSTS` - sizning maxsus domenlaringiz (masalan, `cv-shohruhxon.onrender.com`).
     *   `SQLITE_PATH` *(ixtiyoriy)* - agar Render Persistent Disk ulasangiz, doimiy saqlash uchun SQLite fayl manzili (masalan, `/var/data/db.sqlite3`). Standart holatda `db.sqlite3` ishlatiladi.
+    *   `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_PASSWORD`, `DJANGO_SUPERUSER_EMAIL` *(ixtiyoriy)* - deploy vaqtida `/admin/` uchun superuser avtomatik yaratiladi/yangilanadi.
