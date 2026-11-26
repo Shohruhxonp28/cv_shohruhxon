@@ -52,24 +52,15 @@ Barcha paketlar va bog'liqliklarni o'rnating:
 pip install -r requirements.txt
 ```
 
-### 4. Ma'lumotlar bazasini yaratish
-PostgreSQL ma'lumotlar bazasini yarating:
-```sql
-CREATE DATABASE portfolio_db;
-```
+### 4. Ma'lumotlar bazasi (SQLite)
+Loyiha standart holatda **SQLite** (`db.sqlite3`) ma'lumotlar bazasidan foydalanadi — alohida ma'lumotlar bazasi serverini o'rnatish shart emas.
 
 ### 5. Muhit parametrlarini sozlash (Environment Variables)
-`.env.example` faylini nusxalab `.env` nomiga o'zgartiring va ma'lumotlar bazasi hisob ma'lumotlarini kiriting:
+`.env.example` faylini nusxalab `.env` nomiga o'zgartiring:
 ```env
 SECRET_KEY=django-insecure-your-secret-key-here
 DEBUG=True
 ALLOWED_HOSTS=localhost,127.0.0.1
-
-DB_NAME=portfolio_db
-DB_USER=postgres
-DB_PASSWORD=
-DB_HOST=localhost
-DB_PORT=5432
 ```
 
 ### 6. Migratsiyalarni amalga oshirish
@@ -115,4 +106,4 @@ Loyiha **Render** bulutli platformasiga joylashtirishga tayyor holatda sozlangan
     *   `DJANGO_SETTINGS_MODULE` - `config.settings.production` (Renderda avtomatik tanlanadi, `DEBUG=False` bo'lishi uchun).
     *   `SECRET_KEY` - xavfsiz tasodifiy satr.
     *   `ALLOWED_HOSTS` - sizning maxsus domenlaringiz (masalan, `cv-shohruhxon.onrender.com`).
-    *   PostgreSQL ma'lumotlar bazasini qo'shing va `DATABASE_URL` (tavsiya etiladi, Render ichki ulanish URL manzili) yoki `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT` hamda `DB_SSLMODE=require` o'zgaruvchilarini Render boshqaruv panelida bog'lang. (*Eslatma: Render Free PostgreSQL bazalari 30 kundan keyin muddati tugaydi va to'xtatiladi.*)
+    *   `SQLITE_PATH` *(ixtiyoriy)* - agar Render Persistent Disk ulasangiz, doimiy saqlash uchun SQLite fayl manzili (masalan, `/var/data/db.sqlite3`). Standart holatda `db.sqlite3` ishlatiladi.

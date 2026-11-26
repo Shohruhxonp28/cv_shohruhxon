@@ -4,7 +4,12 @@ import sys
 from datetime import date
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings.development')
+default_settings = (
+    'config.settings.production'
+    if os.environ.get('RENDER')
+    else 'config.settings.development'
+)
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', default_settings)
 django.setup()
 
 from django.contrib.auth.models import User
