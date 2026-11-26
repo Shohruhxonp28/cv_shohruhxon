@@ -3,6 +3,7 @@ Base Django settings for cv_shohruhxon portfolio project.
 """
 import os
 from pathlib import Path
+from urllib.parse import parse_qs, unquote, urlparse
 from decouple import config, Csv
 
 # Build paths
@@ -78,15 +79,50 @@ WSGI_APPLICATION = 'config.wsgi.application'
 ASGI_APPLICATION = 'config.asgi.application'
 
 # Database - PostgreSQL
+def _build_database_config():
+    database_url = config('DATABASE_URL', default='').strip()
+    options = {}
+
+    if database_url:
+        parsed = urlparse(database_url)
+        query = parse_qs(parsed.query)
+        if 'sslmode' in query and query['sslmode']:
+            options['sslmode'] = query['sslmode'][0]
+
+        db_config = {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': parsed.path.lstrip('/'),
+            'USER': unquote(parsed.username or ''),
+            'PASSWORD': unquote(parsed.password or ''),
+            'HOST': parsed.hostname or 'localhost',
+            'PORT': str(parsed.port or '5432'),
+        }
+    else:
+        db_config = {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': config('DB_NAME', default='portfolio_db'),
+            'USER': config('DB_USER', default='postgres'),
+            'PASSWORD': config('DB_PASSWORD', default=''),
+            'HOST': config('DB_HOST', default='localhost'),
+            'PORT': config('DB_PORT', default='5432'),
+        }
+
+    sslmode = config('DB_SSLMODE', default='').strip()
+    if sslmode:
+        options['sslmode'] = sslmode
+    elif 'sslmode' not in options and db_config['HOST'].endswith('.render.com'):
+        options['sslmode'] = 'require'
+
+    if options:
+        db_config['OPTIONS'] = options
+
+    db_config['CONN_MAX_AGE'] = config('DB_CONN_MAX_AGE', default=0, cast=int)
+    db_config['CONN_HEALTH_CHECKS'] = True
+    return db_config
+
+
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': config('DB_NAME', default='portfolio_db'),
-        'USER': config('DB_USER', default='postgres'),
-        'PASSWORD': config('DB_PASSWORD', default=''),
-        'HOST': config('DB_HOST', default='localhost'),
-        'PORT': config('DB_PORT', default='5432'),
-    }
+    'default': _build_database_config(),
 }
 
 # Password validation

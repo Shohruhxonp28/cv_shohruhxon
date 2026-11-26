@@ -112,7 +112,7 @@ Loyiha **Render** bulutli platformasiga joylashtirishga tayyor holatda sozlangan
 3.  **Build Command** (Yig'ish buyrug'i): `./build.sh` (faylning ishga tushish huquqi (executable) borligiga ishonch hosil qiling: `chmod +x build.sh`).
 4.  **Start Command** (Ishga tushirish buyrug'i): `gunicorn config.wsgi:application`.
 5.  **Environment Variables** (Muhit o'zgaruvchilari):
+    *   `DJANGO_SETTINGS_MODULE` - `config.settings.production` (Renderda avtomatik tanlanadi, `DEBUG=False` bo'lishi uchun).
     *   `SECRET_KEY` - xavfsiz tasodifiy satr.
-    *   `DEBUG` - `False`.
-    *   `ALLOWED_HOSTS` - sizning maxsus domenlaringiz.
-    *   PostgreSQL ma'lumotlar bazasini qo'shing va `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT` kabi o'zgaruvchilarni Render boshqaruv panelida bog'lang.
+    *   `ALLOWED_HOSTS` - sizning maxsus domenlaringiz (masalan, `cv-shohruhxon.onrender.com`).
+    *   PostgreSQL ma'lumotlar bazasini qo'shing va `DATABASE_URL` (tavsiya etiladi, Render ichki ulanish URL manzili) yoki `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT` hamda `DB_SSLMODE=require` o'zgaruvchilarini Render boshqaruv panelida bog'lang. (*Eslatma: Render Free PostgreSQL bazalari 30 kundan keyin muddati tugaydi va to'xtatiladi.*)
